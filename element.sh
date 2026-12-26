@@ -66,7 +66,7 @@ else
     # info separator
     IFS='|' read -r NUM NAME SYMBOL TYPE MASS MELTING BOILING <<< "$ELEMENT_INFO"
     # print final output
-    echo "The element with atomic number $NUM is $NAME ($SYMBOL). It's a $TYPE, with a mass of $MASS amu. Hydrogen has a melting point of $MELTING celsius and a boiling point of $BOILING celsius."
+    echo "The element with atomic number $NUM is $NAME ($SYMBOL). It's a $TYPE, with a mass of $MASS amu. $NAME has a melting point of $MELTING celsius and a boiling point of $BOILING celsius."
   # if input not found in database
   else
     echo "I could not find that element in the database."
