@@ -33,6 +33,7 @@ else
   # if user provide invalid argument
   else
     echo "Please input valid atomic number, symbol, or name."
+    exit 0
   fi
 
   # remove whitespace from ' t' to 't'
