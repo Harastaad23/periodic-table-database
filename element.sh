@@ -32,16 +32,16 @@ else
     if [[ $INPUT_NUM ]]
     then
       ELEMENT_INFO=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius\
-      FROM elements INNER JOIN properties USING(atomic_number)\
+      FROM elements INNER JOIN properties USING(atomic_number) INNER JOIN types USING(type_id)\
       WHERE atomic_number = $INPUT_NUM")
     elif [[ $INPUT_SYMBOL ]]
     then
       ELEMENT_INFO=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius\
-      FROM elements INNER JOIN properties USING(atomic_number)\
+      FROM elements INNER JOIN properties USING(atomic_number) INNER JOIN types USING(type_id)\
       WHERE symbol = '$INPUT_SYMBOL'")
     else
       ELEMENT_INFO=$($PSQL "SELECT atomic_number, name, symbol, type, atomic_mass, melting_point_celsius, boiling_point_celsius\
-      FROM elements INNER JOIN properties USING(atomic_number)\
+      FROM elements INNER JOIN properties USING(atomic_number) INNER JOIN types USING(type_id)\
       WHERE name = '$INPUT_NAME'")
     fi
     IFS='|' read -r NUM NAME SYMBOL TYPE MASS MELTING BOILING <<< "$ELEMENT_INFO"
