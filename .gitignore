@@ -1,0 +1,18 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.pgpass
+
+# Temporary files
+*.tmp
+*.log
+
+# Editor backup files
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
