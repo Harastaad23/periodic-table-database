@@ -1,6 +1,6 @@
 #!/bin/bash
 # Accept argument in the form of an atomic number, symbol, or name then give output some information about it
-PSQL="psql -X --username=freecodecamp --dbname=periodic_table --tuples-only --no-align -c"
+PSQL="psql -X --username=${DB_USER:-freecodecamp} --dbname=periodic_table --tuples-only --no-align -c"
 
 # if user didn't provide argument
 if [[ -z $* ]]
