@@ -32,7 +32,7 @@ else
     CHECK=$($PSQL "SELECT EXISTS (SELECT 1 FROM elements WHERE name = '$1') AS value_exists")
   # if user provide invalid argument
   else
-    echo "Please input valid atomic number, symbol, or name."
+    echo "I could not find that element in the database."
     exit 0
   fi
 
