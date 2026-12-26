@@ -11,14 +11,23 @@ then
 else
   if [[ $1 =~ ^[0-9]+$ ]]
   then
-    INPUT_NUMBER=$1
+    CHECK=$($PSQL "SELECT EXISTS (SELECT 1 FROM elements WHERE atomic_number = $1) AS value_exists")
   elif [[ $1 =~ ^[A-Z][a-z]?$ ]]
   then
-    INPUT_SYMBOL=$1
+    CHECK=$($PSQL "SELECT EXISTS (SELECT 1 FROM elements WHERE symbol = '$1') AS value_exists")
   elif [[ $1 =~ ^[A-Z][a-z]{2,}$ ]]
   then
-    INPUT_NAME=$1
+    CHECK=$($PSQL "SELECT EXISTS (SELECT 1 FROM elements WHERE name = '$1') AS value_exists")
   else
     echo "Please input valid atomic number, symbol, or name."
+  fi
+
+  CHECK=$(echo "$CHECK" | sed -E 's/^ *| *$//g')
+
+  if [[ $CHECK == "t" ]]
+  then
+    echo "True"
+  else
+    echo "I could not find that element in the database."
   fi
 fi
